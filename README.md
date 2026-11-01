@@ -17,7 +17,7 @@ This controller extension provides many functions above and beyond the basic Mid
 5. Retains native Midi-mode hardware control of the keyboard settings (keyboard mode, Range, Oct, Scale Root, Velocity).
 
 ## Enhancements 2026
-1. Editor = Session View / Clip View, 8 Scenes x 8 Clips Rows
+1. Editor = Session View / Clip View, 8 Scenes x 8 Clips Rows, Drum Sequencer
 2. in Session View: 
 
 3.   LEDs represent Clip-Color
@@ -26,6 +26,7 @@ This controller extension provides many functions above and beyond the basic Mid
 6.   Display: start Scenes 1-4, 5-8
 
 7.   Device Remote Parameter (Inst) now shows in Display while tweaking for 1.5sec
+8.   Drum Sequencer w/ running light TR-Style (right arrow button below big encoder)
 
 ## Bitwig API 
 This extension was written using API version 17. but works with current Bitwig 6.x
