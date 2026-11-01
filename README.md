@@ -29,7 +29,7 @@ This controller extension provides many functions above and beyond the basic Mid
 8.   Drum Sequencer w/ running light TR-Style (right arrow button below big encoder)
 
 ## Bitwig API 
-This extension was written using API version 17. but works with current Bitwig 6.x
+This extension was written using API version 25. but works with current Bitwig 6.x
 
 ## Bitwig Java Framework
 This extension leverages the framework components (for the controller Layers) provided by Bitwig in their Github repo here: 
