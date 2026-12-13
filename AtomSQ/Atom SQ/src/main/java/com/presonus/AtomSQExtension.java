@@ -48,6 +48,7 @@ import com.bitwig.extension.controller.api.SendBank;
 import com.bitwig.extension.controller.api.SettableBooleanValue;
 import com.bitwig.extension.controller.api.SettableIntegerValue;
 import com.bitwig.extension.controller.api.SettableRangedValue;
+import com.bitwig.extension.controller.api.Scene;
 import com.bitwig.extension.controller.api.Track;
 import com.bitwig.extension.controller.api.TrackBank;
 import com.bitwig.extension.controller.api.MasterTrack;
@@ -835,6 +836,12 @@ public class AtomSQExtension extends ControllerExtension
       mSessionBank.sceneBank().canScrollBackwards().markInterested();
       mSessionBank.sceneBank().canScrollForwards().markInterested();
       mSessionBank.sceneBank().scrollPosition().markInterested();
+      for (int s = 0; s < SESSION_SCENES; s++)
+      {
+         final Scene scene = mSessionBank.sceneBank().getItemAt(s);
+         scene.exists().markInterested();
+         scene.name().markInterested();
+      }
 
       for (int t = 0; t < mSessionBank.getSizeOfBank(); t++)
       {
@@ -1191,6 +1198,14 @@ public class AtomSQExtension extends ControllerExtension
             }
          }
       }
+   }
+
+   //Name of the scene in the visible Session page (0-3), as set in Bitwig. Empty if the scene does not exist (yet).
+   public String getSessionSceneName(final int scene)
+   {
+      if (mSessionBank == null || scene < 0 || scene >= SESSION_SCENES) { return ""; }
+      final Scene s = mSessionBank.sceneBank().getItemAt(scene);
+      return s.exists().get() ? s.name().get() : "";
    }
 
    public boolean isSessionScenePlaying(final int scene)
