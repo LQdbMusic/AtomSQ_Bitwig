@@ -43,6 +43,7 @@ public class DisplayMode
    private long dDrumMessageUntil;
    private int dLastSceneStart = -1;
    private final boolean[] dLastScenePlaying = new boolean[4];
+   private final String[] dLastSceneTitle = new String[4];
    private boolean dSessionSceneTitlesInitialized;
 
    public void start(AtomSQExtension Ext)
@@ -400,15 +401,25 @@ public void InstEmptyMode ()
       //firmware (all keys white, chromatic), so the clip colours sent from the extension would be overridden.
     }
 
+    //Title for a scene launch button: the scene's name from Bitwig, or "Scene N" if it has no name.
+    //Cut to 10 characters, the longest button text already used elsewhere in this extension.
+    private String sceneButtonTitle(final int scene, final int sceneStart)
+    {
+       final String name = displayText(dASQCE.getSessionSceneName(scene)).trim();
+       if (name.isEmpty()) { return "Scene " + (sceneStart + scene + 1); }
+       return name.length() > 10 ? name.substring(0, 10) : name;
+    }
+
     private void updateSessionSceneTitles()
     {
        final int sceneStart = dASQCE.mSessionBank.sceneBank().scrollPosition().get();
        for (int scene = 0; scene < dLastScenePlaying.length; scene++)
        {
           final boolean playing = dASQCE.isSessionScenePlaying(scene);
-          if (!dSessionSceneTitlesInitialized || dLastSceneStart != sceneStart || dLastScenePlaying[scene] != playing)
+          final String title = sceneButtonTitle(scene, sceneStart);
+          if (!dSessionSceneTitlesInitialized || dLastSceneStart != sceneStart || dLastScenePlaying[scene] != playing
+             || !title.equals(dLastSceneTitle[scene]))
           {
-             final String title = "Scene " + (sceneStart + scene + 1);
              final byte[] sysex = SysexBuilder.fromHex(sH.sheader)
                 .addByte(sH.sButtonsTitle[scene + 1])
                 .addHex(playing ? sH.green : sH.yellow)
@@ -418,6 +429,7 @@ public void InstEmptyMode ()
              dMidiOut.sendSysex(sysex);
           }
           dLastScenePlaying[scene] = playing;
+          dLastSceneTitle[scene] = title;
        }
        dLastSceneStart = sceneStart;
        dSessionSceneTitlesInitialized = true;
